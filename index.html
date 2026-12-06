@@ -107,6 +107,7 @@
     <h2>✉️ Contacter le développeur</h2>
     <p>Un bug, une idée, ou juste un petit mot ? Écris-moi, je lis tout.</p>
     <form id="cform">
+      <input type="hidden" name="_subject" value="Nouveau message — page du jeu Michael">
       <input type="email" name="email" placeholder="Ton e-mail (pour que je te réponde)" required>
       <textarea name="message" placeholder="Ton message…" required></textarea>
       <button type="submit">Envoyer</button>
@@ -119,22 +120,23 @@
   </footer>
 </div>
 <script>
-  // Formulaire de contact : ouvre l'appli mail du visiteur.
-  // L'adresse du développeur est encodée (base64) pour gêner les robots collecteurs d'e-mails.
+  // Formulaire de contact : envoi en arrière-plan via Formspree.
+  // L'adresse du développeur n'est PAS dans la page (réglée côté Formspree).
   (function () {
     var f = document.getElementById('cform'), m = document.getElementById('cmsg');
-    function dev() { return atob('bWljaGFlbC5ndWljaG90QGdtYWlsLmNvbQ=='); }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
-      var vmail = (f.email.value || '').trim(), msg = (f.message.value || '').trim();
-      if (!msg) { m.textContent = "Écris un petit message d'abord."; m.className = 'cmsg err'; return; }
-      var body = msg + "\n\n— Me répondre à : " + vmail + "\n(Envoyé depuis la page du jeu Michael)";
-      var href = 'mailto:' + dev()
-        + '?subject=' + encodeURIComponent('Message — Jeu Michael')
-        + '&body=' + encodeURIComponent(body);
-      m.textContent = "Ton application mail va s'ouvrir pour envoyer le message. 📨";
-      m.className = 'cmsg ok';
-      window.location.href = href;
+      if (!f.message.value.trim()) { m.textContent = "Écris un petit message d'abord."; m.className = 'cmsg err'; return; }
+      m.textContent = "Envoi…"; m.className = 'cmsg';
+      fetch('https://formspree.io/f/xpprzyjk', {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
+      }).then(function (r) {
+        if (r.ok) { f.reset(); m.textContent = "Merci ! Ton message est bien parti. 👍"; m.className = 'cmsg ok'; return; }
+        return r.json().then(function (d) {
+          var e = (d && d.errors && d.errors.length) ? d.errors.map(function (x) { return x.message; }).join(', ') : "Oups, l'envoi a échoué. Réessaie plus tard.";
+          m.textContent = e; m.className = 'cmsg err';
+        });
+      }).catch(function () { m.textContent = "Pas de connexion. Réessaie."; m.className = 'cmsg err'; });
     });
   })();
 </script>
