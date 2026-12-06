@@ -41,6 +41,16 @@
   .qr p{color:#aeb6cf;font-size:.92em;margin:0 auto 22px;max-width:30ch}
   .qrbox{display:inline-block;background:#fff;padding:18px;border-radius:20px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
   .qrbox img{display:block;width:230px;height:230px;image-rendering:pixelated}
+  .contact{margin:46px 0 10px;padding-top:34px;border-top:1px solid rgba(255,255,255,.08);text-align:center}
+  .contact h2{font-size:1.15em;margin:0 0 6px;color:#fff}
+  .contact p{color:#aeb6cf;font-size:.92em;margin:0 auto 20px;max-width:34ch}
+  .contact form{display:flex;flex-direction:column;gap:12px;max-width:430px;margin:0 auto}
+  .contact input,.contact textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;color:#fff;font-size:1em;font-family:inherit;width:100%}
+  .contact input::placeholder,.contact textarea::placeholder{color:#8891ab}
+  .contact textarea{resize:vertical;min-height:110px}
+  .contact button{background:linear-gradient(135deg,#5aa0ff,#3f7fe0);color:#061a3a;font-weight:700;border:0;border-radius:13px;padding:16px;font-size:1.06em;cursor:pointer}
+  .cmsg{min-height:1.3em;font-size:.94em;margin-top:2px}
+  .cmsg.ok{color:var(--green)} .cmsg.err{color:#ff9a7a}
   footer{text-align:center;margin-top:40px;color:#8891ab;font-size:.86em}
   footer a{color:#8891ab}
 </style>
@@ -83,9 +93,39 @@
     <div class="qrbox"><img src="qr.png" alt="QR code vers le jeu Michael contre l'Invasion"></div>
   </section>
 
+  <section class="contact">
+    <h2>✉️ Contacter le développeur</h2>
+    <p>Un bug, une idée, ou juste un petit mot ? Écris-moi, je lis tout.</p>
+    <form id="cform">
+      <input type="hidden" name="_subject" value="Message depuis la page du jeu Michael">
+      <input type="email" name="email" placeholder="Ton e-mail (pour que je te réponde)" required>
+      <textarea name="message" placeholder="Ton message…" required></textarea>
+      <button type="submit">Envoyer</button>
+      <div class="cmsg" id="cmsg" role="status"></div>
+    </form>
+  </section>
+
   <footer>
     Jeu créé par Michael Guichot · <a href="confidentialite.html">Confidentialité</a>
   </footer>
 </div>
+<script>
+  // Formulaire de contact (Formspree) — l'adresse du développeur reste cachée côté serveur.
+  var FORM_ID = ""; // <-- coller ici l'identifiant Formspree (ex: "xzzgabcd")
+  (function () {
+    var f = document.getElementById('cform'), m = document.getElementById('cmsg');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!FORM_ID) { m.textContent = "Formulaire bientôt actif."; m.className = 'cmsg err'; return; }
+      m.textContent = "Envoi…"; m.className = 'cmsg';
+      fetch('https://formspree.io/f/' + FORM_ID, {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f)
+      }).then(function (r) {
+        if (r.ok) { f.reset(); m.textContent = "Merci ! Ton message est bien parti. 👍"; m.className = 'cmsg ok'; }
+        else { m.textContent = "Oups, l'envoi a échoué. Réessaie plus tard."; m.className = 'cmsg err'; }
+      }).catch(function () { m.textContent = "Pas de connexion. Réessaie."; m.className = 'cmsg err'; });
+    });
+  })();
+</script>
 </body>
 </html>
