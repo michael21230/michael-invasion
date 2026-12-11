@@ -8,6 +8,7 @@
 <meta property="og:title" content="Michael contre l'Invasion">
 <meta property="og:description" content="Un FPS 3D où tu dézingues des aliens 👽 — 20 chapitres. À télécharger gratuitement.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://michael21230.github.io/michael-invasion/img/boss.jpg">
 <style>
   :root{--green:#8fe36b;--gold:#ffcd46;--bg:#0a0d1a}
   *{box-sizing:border-box}
@@ -21,9 +22,9 @@
   h1{font-size:2em;margin:.1em 0;letter-spacing:.3px;line-height:1.2}
   h1 .g{color:var(--gold)} h1 .v{color:var(--green)}
   .tag{color:#aeb6cf;margin:.6em auto 0;font-size:1.04em;max-width:34ch}
-  .video{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;margin:34px 0;
-         background:#000;box-shadow:0 14px 38px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.08)}
-  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0}
+  .shots img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08)}
+  .shots img.big{grid-column:1 / span 2;border-radius:18px}
   .feat{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px 0 26px}
   .feat span{background:rgba(143,227,107,.12);color:var(--green);border:1px solid rgba(143,227,107,.25);border-radius:999px;padding:7px 15px;font-size:.9em}
   .btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:16px;padding:19px 22px;margin:14px 0;
@@ -67,9 +68,12 @@
     <p class="tag">Un seul homme. Une invasion d'aliens. 20 chapitres de tir en 3D.</p>
   </header>
 
-  <div class="video">
-    <iframe src="https://drive.google.com/file/d/160D2a-n6bl26qc7qdhyMJC9CU2PVLvUI/preview"
-            allow="autoplay" allowfullscreen title="Bande-annonce"></iframe>
+  <div class="shots">
+    <img class="big" src="img/boss.jpg" alt="Face au Chef des aliens dans la salle du trône">
+    <img src="img/camping.jpg" alt="Un alien surgit au camping">
+    <img src="img/ville.jpg" alt="Fusillade dans le centre-ville">
+    <img src="img/labo.jpg" alt="Aliens dans le laboratoire">
+    <img src="img/planete.jpg" alt="Soucoupe sur la planète des aliens">
   </div>
 
   <div class="feat"><span>20 chapitres</span><span>5 armes</span><span>Niveaux bonus</span><span>Gratuit</span></div>
